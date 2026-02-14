@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ultimate Tic Tac Toe</title>
+    <link rel="stylesheet" type="text/css" href="css/tic-tac-toe.css" />
+</head>
+<body>
+    <div class="app-layout">
+
+  <!-- Instructions Panel -->
+  <div class="instructions">
+    <h2>How to Play</h2>
+    <ul>
+      <li>Player <strong>X</strong> goes first</li>
+      <li>Click on a square to place your mark</li>
+      <li>First to align 3 marks wins</li>
+      <li>Rows, columns, or diagonals count</li>
+      <li>Use the toggle to switch theme</li>
+    </ul>
+
+    <div class="legend">
+      <span class="x">X</span> Player X  
+      <span class="o">O</span> Player O
+    </div>
+  </div>
+
+    <main class="container">
+        <div class="theme-toggle">
+  <span class="mode-label light">Light</span>
+
+  <label class="switch">
+    <input type="checkbox" id="themeSwitch">
+    <span class="slider"></span>
+  </label>
+
+  <span class="mode-label dark">Dark</span>
+</div>
+
+        <div id="tictactoe" role="grid" aria-label="Tic Tac Toe Board"></div>
+        <div id="player" align="center">
+            <span id="turn" role="status" aria-live="polite">Player X</span>
+        </div>
+        <div id="resultModal" class="modal hidden">
+  <div class="modal-card">
+    <h2 id="modalTitle">Winner!</h2>
+    <p id="modalMessage">Player X wins</p>
+    <button id="modalBtn">Play Again</button>
+  </div>
+</div>
+    </main>
+    </div>
+    <script type="text/javascript" src="js/tic-tac-toe.js" defer></script>
+</body>
+</html>

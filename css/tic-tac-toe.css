@@ -1,0 +1,514 @@
+/* =====================
+   Global Reset
+===================== */
+/* =====================
+   App Layout
+===================== */
+.app-layout {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  max-width: 1100px;
+  width: 100%;
+  padding: 20px;
+}
+
+:root {
+  --cell-size: min(28vw, 150px);
+  --font-size: calc(var(--cell-size) * 0.55);
+  --radius: 16px;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+/* =====================
+   Body Background
+===================== */
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100svh; /* better than 100vh on mobile */
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  font-family: 'Arial', sans-serif;
+
+  /* Glassmorphism background */
+  background: linear-gradient(
+    135deg,
+    #1e3c72,
+    #2a5298,
+    #6a11cb,
+    #2575fc
+  );
+  background-size: 400% 400%;
+  animation: gradientMove 12s ease infinite;
+}
+
+/* Animated gradient */
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* =====================
+   Main Glass Container
+===================== */
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+
+  padding: clamp(16px, 4vw, 30px);
+  width: fit-content;
+  max-width: 95vw;
+  margin: auto;
+
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+}
+
+/* =====================
+   Instructions Panel
+===================== */
+.instructions {
+  min-width: 300px;
+  max-width: 320px;
+  padding: 22px 24px;
+
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(18px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  color: #ffffff;
+}
+
+.instructions h2 {
+  font-size: 2rem;
+  margin-bottom: 14px;
+  letter-spacing: 0.5px;
+}
+
+.instructions ul {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 18px;
+}
+
+.instructions li {
+  margin-bottom: 10px;
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+/* Legend */
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+}
+
+.legend .x,
+.legend .o {
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+
+.legend .x {
+  color: #00f5ff;
+}
+
+.legend .o {
+  color: #ff4fa3;
+}
+
+/* =====================
+   Player Status
+===================== */
+#player {
+  font-size: clamp(1.1rem, 3.5vw, 1.5rem);
+  padding: 0.75rem;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.9);
+  letter-spacing: 0.5px;
+}
+
+/* =====================
+   Game Board
+===================== */
+table {
+  border-collapse: collapse;
+  margin: auto;
+
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+  overflow: hidden;
+
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* =====================
+   Glass Cells
+===================== */
+td {
+  width: var(--cell-size);
+  height: var(--cell-size);
+
+  font-size: var(--font-size);
+  font-weight: 700;
+
+  text-align: center;
+  vertical-align: middle;
+  color: #641717ad;
+
+  cursor: pointer;
+  position: relative;
+
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-radius: var(--radius);
+
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+/* Hover interaction */
+@media (hover: hover) {
+  td:hover {
+    background: rgba(255, 255, 255, 0.35);
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* =====================
+   X and O Styling
+===================== */
+td.x,
+td.o {
+  font-size: var(--font-size);
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-shadow: none; /* reset */
+}
+td.x {
+  color: #00f5ff; /* solid neon cyan */
+  text-shadow:
+    0 0 6px rgba(0, 245, 255, 0.6),
+    0 0 14px rgba(0, 245, 255, 0.9);
+}
+
+td.o {
+  color: #ff4fa3; /* saturated pink */
+  text-shadow:
+    0 0 6px rgba(255, 79, 163, 0.6),
+    0 0 14px rgba(255, 79, 163, 0.9);
+}
+.light td.x {
+  color: #008b99;
+  text-shadow: 0 0 4px rgba(0, 139, 153, 0.4);
+}
+
+.light td.o {
+  color: #b8326a;
+  text-shadow: 0 0 4px rgba(184, 50, 106, 0.4);
+}
+/* Optional image-based X/O (kept from your code) */
+td.x::before,
+td.o::before {
+  content: '';
+  position: absolute;
+  inset: 10%;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  pointer-events: none;
+}
+
+td.x::before {
+  background-image: url('path/to/x-image.png');
+}
+
+td.o::before {
+  background-image: url('path/to/o-image.png');
+}
+
+/* =====================
+   Dark Mode
+===================== */
+
+.dark td {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* =====================
+   Light Mode
+===================== */
+.light {
+  color: #2a2a2a;
+}
+
+.light .container {
+    background: rgba(245, 247, 250, 0.85);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+}
+
+.light td {
+   background: rgba(243, 226, 226, 0.603);
+  border-color: rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+/* =====================
+   Winning Cell Animation
+===================== */
+@keyframes winGlow {
+  0% {
+    box-shadow:
+      0 0 10px rgba(0, 255, 200, 0.4),
+      0 0 20px rgba(0, 255, 200, 0.6),
+      inset 0 0 10px rgba(255, 255, 255, 0.2);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow:
+      0 0 25px rgba(0, 255, 200, 0.9),
+      0 0 45px rgba(0, 255, 200, 1),
+      inset 0 0 14px rgba(255, 255, 255, 0.35);
+    transform: scale(1.05);
+  }
+  100% {
+    box-shadow:
+      0 0 15px rgba(0, 255, 200, 0.7),
+      0 0 30px rgba(0, 255, 200, 0.9),
+      inset 0 0 12px rgba(255, 255, 255, 0.3);
+    transform: scale(1.02);
+  }
+}
+
+/* Apply glow to winning cells */
+td.win {
+  animation: winGlow 1.2s ease-in-out infinite alternate;
+  border-color: rgba(0, 255, 200, 0.9);
+  z-index: 2;
+}
+@media (max-width: 480px) {
+  :root {
+    --cell-size: 26vw;
+  }
+
+  .container {
+    border-radius: 16px;
+  }
+
+  table {
+    gap: 6px;
+  }
+}
+
+/* =====================
+   Theme Toggle (Fixed)
+===================== */
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+
+  padding: 10px 18px;
+  border-radius: 32px;
+
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+}
+
+/* Labels */
+.mode-label {
+  font-size: 1.5rem;
+  font-weight: 600;
+  user-select: none;
+  transition: color 0.3s ease, opacity 0.3s ease;
+  opacity: 0.5;
+}
+
+/* Active / inactive states */
+body.light .mode-label.light {
+  color: #2a2a2a;
+  opacity: 1;
+}
+
+body.dark .mode-label.dark {
+  color: #2a2a2a;
+  opacity: 1;
+}
+.switch {
+  position: relative;
+  width: 56px;
+  height: 30px;
+}
+
+/* Hide checkbox */
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* Track */
+.slider {
+  position: absolute;
+  inset: 0;
+  border-radius: 30px;
+  cursor: pointer;
+
+  background: #cfd6df;
+  transition: background 0.3s ease;
+}
+
+/* Knob */
+.slider::before {
+  content: "";
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  left: 3px;
+  top: 3px;
+
+  background: #ffffff;
+  border-radius: 50%;
+  transition: transform 0.3s ease;
+
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+/* Dark mode ON */
+.switch input:checked + .slider {
+  background: linear-gradient(135deg, #3a3a3a, #111);
+}
+
+.switch input:checked + .slider::before {
+  transform: translateX(26px);
+}
+
+.light #turn{
+  color: black;
+}
+
+/* =====================
+   Result Modal
+===================== */
+.modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(6px);
+  z-index: 999;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+/* Modal Card */
+.modal-card {
+  min-width: 360px;
+  padding: 22px 26px;
+  text-align: center;
+
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(18px);
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  animation: popIn 0.25s ease;
+}
+
+/* Title */
+.modal-card h2 {
+  margin-bottom: 10px;
+  font-size: 2rem;
+  color: #ffffff;
+}
+
+/* Message */
+.modal-card p {
+  margin-bottom: 18px;
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Button */
+.modal-card button {
+  padding: 10px 26px;
+  border-radius: 24px;
+  border: none;
+  cursor: pointer;
+
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #111;
+
+  background: linear-gradient(135deg, #00f5ff, #6a11cb);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease;
+}
+
+.modal-card button:hover {
+  transform: scale(1.05);
+}
+
+/* Pop animation */
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@media (max-width: 900px) {
+  .app-layout {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .instructions {
+    max-width: 95%;
+    text-align: center;
+  }
+
+  .legend {
+    justify-content: center;
+  }
+}
